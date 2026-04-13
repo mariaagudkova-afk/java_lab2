@@ -31,7 +31,7 @@ class ExpressionParserTest {
     @Test
     void testParentheses() {
         assertEquals(2.0, parser.evaluate("((3 + 5) / (2 + 2))"));
-        assertEquals(-1.0, parser.evaluate("(1 - (2 * 3))"));
+        assertEquals(-5.0, parser.evaluate("(1 - (2 * 3))"));
     }
 
     @Test
@@ -48,7 +48,7 @@ class ExpressionParserTest {
         parser.setVariable("y", 3.0);
         assertEquals(8.0, parser.evaluate("x + y"));
         assertEquals(15.0, parser.evaluate("x * y"));
-        assertEquals(2.0, parser.evaluate("sqrt(x + 1) - y"));
+        assertEquals(0.0, parser.evaluate("sqrt(x + 4) - y"));
     }
 
     @Test
